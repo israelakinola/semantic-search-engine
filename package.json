@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "index": "tsx indexer.ts",
+    "search": "tsx search.ts",
+    "threshold": "tsx threshold.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "openai": "^6.39.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
