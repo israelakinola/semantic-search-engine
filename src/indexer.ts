@@ -19,8 +19,8 @@ async function main() {
   console.log(`Fetched ${products.length} products.`);
 
   // 2. Save products.json
-  await writeFile('./products.json', JSON.stringify(products, null, 2));
-  console.log('Saved products.json');
+  await writeFile('./data/products.json', JSON.stringify(products, null, 2));
+  console.log('Saved data/products.json');
 
   // 3. Serialize each product into a high-signal string
   const serialized = products.map((p) => serializeProduct(p));
@@ -36,8 +36,8 @@ async function main() {
 
   // 5. Save vectors.tsv — one vector per line, values tab-separated
   const vectorLines = embResponse.data.map((item) => item.embedding.join('\t'));
-  await writeFile('./vectors.tsv', vectorLines.join('\n'));
-  console.log('Saved vectors.tsv');
+  await writeFile('./data/vectors.tsv', vectorLines.join('\n'));
+  console.log('Saved data/vectors.tsv');
 
   // 6. Save metadata.tsv — header row + title/category per product
   //    Sanitize: strip any tabs or newlines from field values
@@ -46,8 +46,8 @@ async function main() {
   for (const product of products) {
     metaLines.push(`${sanitize(product.title)}\t${sanitize(product.category)}`);
   }
-  await writeFile('./metadata.tsv', metaLines.join('\n'));
-  console.log('Saved metadata.tsv');
+  await writeFile('./data/metadata.tsv', metaLines.join('\n'));
+  console.log('Saved data/metadata.tsv');
 
   console.log('\nIndexing complete!');
 }

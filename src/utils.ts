@@ -19,10 +19,10 @@ export function dotProduct(vecA: number[], vecB: number[]): number {
 }
 
 export async function loadDatabase() {
-  const productsData = await readFile('./products.json', 'utf-8');
+  const productsData = await readFile('./data/products.json', 'utf-8');
   const products = JSON.parse(productsData);
 
-  const vectorsData = await readFile('./vectors.tsv', 'utf-8');
+  const vectorsData = await readFile('./data/vectors.tsv', 'utf-8');
   const lines = vectorsData.trim().split('\n');
 
   const productsWithEmbeddings = products.map((product: any, index: number) => {

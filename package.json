@@ -1,8 +1,8 @@
 {
   "scripts": {
-    "index": "tsx indexer.ts",
-    "search": "tsx search.ts",
-    "threshold": "tsx threshold.ts"
+    "index": "tsx src/indexer.ts",
+    "search": "tsx src/search.ts",
+    "threshold": "tsx src/threshold.ts"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
